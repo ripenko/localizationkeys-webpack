@@ -1,8 +1,28 @@
 {
   "name": "localizationkeys-webpack",
-  "description": "The webpack plugin that generates localization keys class from json with comments (JSONC)",
-  "version": "1.1.0",
+  "description": "Webpack plugin that generates a TypeScript localization keys class from a JSONC file.",
+  "version": "2.0.0",
+  "type": "commonjs",
   "main": "./index.js",
+  "types": "./dist/LocalizationKeysWebpackPlugin.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/LocalizationKeysWebpackPlugin.d.ts",
+      "require": "./index.js",
+      "import": "./index.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "build": "npm run clean && tsc -p tsconfig.json",
+    "prepack": "npm run build"
+  },
   "publishConfig": {
     "registry": "https://registry.npmjs.org"
   },
@@ -10,19 +30,33 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git@github.com:ripenko/localizationkeys-webpack.git"
+    "url": "git+https://github.com/ripenko/localizationkeys-webpack.git"
   },
+  "bugs": {
+    "url": "https://github.com/ripenko/localizationkeys-webpack/issues"
+  },
+  "homepage": "https://github.com/ripenko/localizationkeys-webpack#readme",
   "keywords": [
     "localization",
     "localizationservice",
     "webpack",
+    "webpack-plugin",
     "jsonc",
     "typescript",
     "generator"
   ],
+  "engines": {
+    "node": ">=18"
+  },
+  "peerDependencies": {
+    "webpack": "^5.0.0"
+  },
   "dependencies": {
-    "node": "6.13.0",
-    "loader-utils": "3.2.1",
-    "jsonc-parser": "3.2.0"
+    "jsonc-parser": "3.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.8.3",
+    "webpack": "^5.0.0"
   }
 }
